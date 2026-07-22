@@ -1,0 +1,1 @@
+It's just a small project following the freeCodeCamp Data Engineer course to refresh some topics that I haven't touched in a bit. 
