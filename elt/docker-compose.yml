@@ -8,11 +8,11 @@ services:
     networks:
       - elt_network
     environment:
-      - POSTGRES_DB= source_db
-      - POSTGRES_USER= postgres
-      - POSTGRES_PASSWORD= ${SECRET_PASSWORD}
+      - POSTGRES_DB=source_db
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${SECRET_PASSWORD}
     volumes:
-      - ./source_db_init/init_sql:/docker-entrypoint-initdb.d/init.sql
+      - ./source_db_init/init.sql:/docker-entrypoint-initdb.d/init.sql
 
 
   destination_postgres:
@@ -22,9 +22,9 @@ services:
     networks:
       - elt_network
     environment:
-      - POSTGRES_DB= destination_db
-      - POSTGRES_USER= postgres
-      - POSTGRES_PASSWORD= ${SECRET_PASSWORD}
+      - POSTGRES_DB=destination_db
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${SECRET_PASSWORD}
 
   elt_script:
     build: 
